@@ -1,0 +1,25 @@
+Zeta for Windows (test version)
+
+1. Right-click the zip and choose Extract All. Then open the new folder.
+2. Double-click "Set up Zeta.bat" and follow the black window.
+
+There is no .exe in here. Every .bat and .py file is plain text, so you can
+right-click one, open it in Notepad and read what it does.
+
+What setup downloads:
+- Python 3.12, from winget, Microsoft's app installer
+- Python packages, from pypi.org
+- His hearing (faster-whisper base.en), from huggingface.co
+- His voice (Kokoro), from github.com, checked against a known fingerprint
+- Only if you choose Learn my voice: a 26 MB voice-matching file, from github.com
+- If you choose a brain: LM Studio, from winget, and an AI model
+
+To remove Zeta later, close him, then delete these in File Explorer:
+- The folder %LOCALAPPDATA%\Programs\Zeta
+- The folder %LOCALAPPDATA%\Orion (his notes, memories and voice)
+- The Zeta shortcuts on the desktop and in the Start menu
+- In the Startup folder (press Windows+R, type shell:startup), Orion.lnk and
+  LM Studio for Orion.lnk, if they are there
+
+If your antivirus flags anything, stop and tell the person who gave you this.
+Don't turn your antivirus off.

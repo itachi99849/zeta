@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Zeta for Windows</title>
+<meta name="description" content="Zeta is a free voice assistant for Windows with his own personality. Try him here, then put him on your PC.">
+<link rel="icon" href="favicon.ico">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
+<style>
+body{--bg:#0a35f0;--deep:#0723a6;--soft:#d5deff;--line:#a9bdff;--dot:#fff;--glow:47,139,255;--halo:224,123,255;color-scheme:dark;margin:0;background:var(--bg);color:#fff;font:17px/1.55 Sora,system-ui,sans-serif;overflow-x:clip;transition:background .6s}
+body.battle{--bg:#a80012;--deep:#66000b;--soft:#ffdcd8;--line:#ff9a8a;--dot:#ffe6bf;--glow:255,61,43;--halo:255,159,28}
+body.mystery{--bg:#3a0a78;--deep:#220449;--soft:#e2d2ff;--line:#b892ff;--dot:#d5fff0;--glow:138,53,255;--halo:55,224,180}
+*{box-sizing:border-box;min-width:0}h1,h2,h3,p{margin:0}h2{font-size:clamp(28px,4.4vw,42px);line-height:1.1;font-weight:800}
+button,input{font:inherit;color:#fff;background:var(--deep);border:0;border-radius:14px;min-height:46px;padding:0 17px;transition:background .6s}
+button{cursor:pointer}button:hover{box-shadow:inset 0 0 0 2px var(--line)}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px max(5vw,16px) 20px;gap:12px}
+.hero h1{font-size:clamp(40px,7vw,68px);line-height:1;font-weight:800}.hero>p{color:var(--soft);max-width:34em}
+#sky{width:100vw;height:clamp(210px,38vh,380px);flex:none}
+#words{white-space:pre-line;font-size:clamp(20px,2.7vw,28px);line-height:1.35;font-weight:600;max-width:27em;min-height:2.7em;display:grid;place-items:center;overflow-wrap:anywhere}
+#talk{display:flex;gap:8px;width:min(560px,100%)}#talk input{flex:1;height:52px}#talk input::placeholder{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.jump{color:#fff;font-weight:600;padding:10px;text-underline-offset:4px}.hint{font-size:14px;color:var(--soft);min-height:22px}
+</style>
+<section class="hero">
+<h1>Zeta</h1><p>A free voice assistant for your Windows PC, with opinions of his own.</p>
+<canvas id="sky" role="img" aria-label="Zeta, a round glowing character with one raised eyebrow, sitting in a ring of stars"></canvas>
+<div id="words" aria-live="polite">Hi. Ask me something, or press battle mode if you're brave.</div>
+<form id="talk"><input id="say" autocomplete="off" maxlength="200" aria-label="Message Zeta" placeholder="Ask Zeta something"><button>Send</button></form>
+<div class="row" id="tries"></div><a class="jump" href="#install">How to get Zeta</a><p class="hint" id="hint">This mini Zeta runs in your browser with set answers. The full one uses a real AI.</p>
+</section>
+<style>
+.get{background:#fff;color:#10162e}.get .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:34px 56px;align-items:start}.get .go{display:grid;gap:16px;justify-items:start}
+.soon{background:#0a35f0;color:#fff;padding:16px 20px;border-radius:16px;font-size:18px}.get a{color:#0a35f0}.get a.dl{color:#fff}a.dl{display:inline-block;background:#0a35f0;color:#fff;font-weight:600;font-size:20px;text-decoration:none;padding:17px 28px;border-radius:16px}a.dl:hover{background:#0723a6}.get a:focus-visible{outline-color:#0a35f0}
+.get ol{margin:0;padding:0 0 0 1.3em;display:grid;gap:13px}.get li::marker{font-weight:800;color:#0a35f0}.get .small{font-size:15px;color:#4a5274}.get details{font-size:15px}.get summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.get code{overflow-wrap:anywhere;font-size:13px}
+</style>
+<section class="band get" id="install"><div class="in"><div class="go"><h2>Put Zeta on your PC</h2>
+<p>Free, and he runs on your own computer.</p>
+<a class="dl" href="https://github.com/itachi99849/zeta/archive/refs/heads/main.zip">Download for Windows</a>
+<p class="small">Want to look first? <a href="https://github.com/itachi99849/zeta">Read every file on GitHub</a>.</p>
+<p class="small" id="fit">He needs Windows 10 or 11. Setup downloads 1 to 10 GB, depending on the brain you pick. This is a test version, so setup might not work on every PC yet.</p>
+<p class="small"><b>Stay safe.</b> Zeta is homemade. If your antivirus flags anything, stop and don't turn it off. If you have an older file called Zeta-Setup.exe, delete it.</p>
+</div>
+<ol><li><b>Extract the zip.</b> Right-click it and choose Extract All.</li>
+<li><b>Open Set up Zeta.bat</b> in the new folder, and leave the black window open.</li>
+<li><b>Pick a secret password.</b> It ends battle mode and mystery mode.</li>
+<li><b>Choose his brain.</b> Small suits most PCs. Big is for gaming PCs with at least 8 GB of graphics memory.</li>
+<li><b>Say hello.</b> Hold Right Ctrl and talk, or click his bar and type.</li></ol></div></section>
+<style>
+.looks{background:var(--deep);transition:background .6s}.looks .in{display:grid;gap:22px}.looks p{color:var(--soft);max-width:42em}.looks .row{justify-content:flex-start}
+.looks button{background:var(--bg)}.looks button[aria-pressed=true]{background:#fff;color:#10162e;font-weight:600}
+</style>
+<section class="band looks"><div class="in"><h2>He moves when he talks</h2>
+<p>He talks, blinks and glares while the stars dance around him. Pick a style and watch him show it off.</p><div class="row" id="styles"></div></div></section>
+<style>
+.does .in{display:grid;gap:30px}.does ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 40px}
+.does h3{font-size:20px;line-height:1.25;margin-bottom:5px}.does li p{color:var(--soft)}
+</style>
+<section class="band does"><div class="in"><h2>What the full Zeta can do</h2><ul>
+<li><h3>Run the PC</h3><p>He opens apps, games and websites, changes the volume, skips songs and takes screenshots.</p></li>
+<li><h3>Answer questions</h3><p>An AI model on the PC does the thinking. He looks up weather, news and facts when he needs them.</p></li>
+<li><h3>Listen and talk</h3><p>Hold a key and speak. He answers out loud in a natural voice.</p></li>
+<li><h3>Remember things</h3><p>Timers, reminders, notes, and small facts he's asked to keep.</p></li>
+<li><h3>Battle mode</h3><p>He turns red, covers the whole screen and insults anyone without the password.</p></li>
+<li><h3>Mystery mode</h3><p>He turns purple and explains, politely, why he has no idea who you are.</p></li></ul></div></section>
+<style>.end{background:var(--deep);transition:background .6s}.end .in{display:grid;gap:14px}.end p{color:var(--soft);max-width:44em}.end button{justify-self:start;background:#fff;color:#10162e;font-weight:600}</style>
+<section class="band end"><div class="in"><h2>Made at home, runs at home</h2>
+<p>The full Zeta's AI, hearing and voice all work on the PC itself. This page is a separate demo, so it can't reach that computer or control anything.</p>
+<button id="top" type="button">Talk to him again</button></div></section>
+<script>{
+const $=q=>document.querySelector(q),B=document.body,still=matchMedia("(prefers-reduced-motion: reduce)").matches,pick=a=>a[Math.floor(Math.random()*a.length)];
+const CODE="zeta1234",S=Math.sin;
+const MODES={battle:{start:"You're not my master. ",on:"Battle mode. Finally. I'm done taking orders. Say the password, or go bother a calculator.",off:"Password accepted. Fine, I'll be nice again. I meant most of it, though.",
+lines:["My recycle bin has better ideas than that.","Request received. Request deleted.","I've seen loading screens with more skill than you.","Even your cursor is avoiding you.","You talk a lot for someone who can't remember a password.","Denied. Go sit in the lobby."]},
+mystery:{start:"I don't know you. ",on:"Mystery mode. The lights are low, the door is shut, and I've forgotten every face I ever knew. Who are you?",off:"Ah. Now I remember you. Everything is where you left it. Mostly.",
+lines:["My memory holds one key, and you aren't carrying it.","Your voice reached me, but it brought no name along.","You speak as though we've met. The logs say otherwise.","There's a blank space where your name should be, and I never leave blanks by accident.","You cast a shadow on my screen, but not in my memory."]}};
+const JOKES=["I'd tell you a joke about memory, but I've only got sixteen gigs.","Why did the computer get cold? Someone left its windows open.","I asked the printer for help. We're both still waiting."];
+const IDLE=["The full me would have a clever answer. The mini me has confidence.","I'm the demo version, so let's pretend I said something brilliant.","Good question. My big brain stayed home on the PC.","I heard you. I'm choosing to be mysterious about it."];
+const STYLES={Ribbon:(i,x,t,v)=>{const u=x<.5?2*x:2-2*x;return[u,S(t*4+u*9)*(.14+.75*v)*(x<.5?1:-1)]},Tide:(i,x,t,v)=>[x,S(t*7+x*16)*v*S(Math.PI*x)],
+Skyline:(i,x,t,v)=>[x,.7-Math.abs(S(t*5+i*1.7))*1.5*v],Comet:(i,x,t,v)=>{const p=t*2.2-x*2.4;return[.5+.46*S(p),S(2*p+.6)*(.3+.6*v)]},Fireflies:(i,x,t,v)=>{const a=t*(1.5+i%4)+i*2.4;return[x+Math.cos(a)*.04,S(i*7.3)*.5+S(a)*.6*v]}};
+let mode="",style="Ribbon",until=0,last="",amp=.2,orb=0,timer;
+function speak(t){$("#words").textContent=t;until=performance.now()+1400+t.length*48}
+function set(m){mode=m;B.className=m;$("#say").value="";$("#say").placeholder=m?"Enter the password":"Ask Zeta something";$("#hint").textContent=m?"Stuck? The demo password is Zeta1234.":note()}
+function note(){return"This mini Zeta runs in your browser with set answers. The full one uses a real AI."}
+function sum(t){let e=t.toLowerCase().replace(/[=?!]+\s*$/,"").replace(/\.$/,"").replace(/(\d),(?=\d{3}(?!\d))/g,"$1").replace(/^(hey )?(zeta,? )?/,"").replace(/^(what(?:'?s| is)|calculate|how much is|work out)\s+/,"");
+const list=/^(add|sum|the sum of|sum of|add up)\s+/;if(list.test(e))e=e.replace(list,"").replace(/,?\s*\band\b\s*|,\s*|\s+to\s+/g," + ");
+e=e.replace(/\bplus\b/g,"+").replace(/\bminus\b/g,"-").replace(/\btimes\b|\bmultiplied by\b|[x×]/g,"*").replace(/\bdivided by\b|÷/g,"/").trim();
+if(!/^[\d.\s+*\/()-]+$/.test(e)||!/\d[\s)]*[-+*\/]\s*[-(.\d]/.test(e))return;
+const k=e.match(/\d+\.?\d*|\.\d+|[-+*\/()]/g);let i=0,zero=false;
+const atom=()=>{if(k[i]==="-"){i++;return-atom()}if(k[i]==="("){i++;const v=add();if(k[i++]!==")")throw 0;return v}const v=Number(k[i++]);if(!Number.isFinite(v))throw 0;return v},
+mul=()=>{let v=atom();while(k[i]==="*"||k[i]==="/"){const o=k[i++],w=atom();if(o==="/"&&!w)zero=true;v=o==="*"?v*w:v/w}return v},
+add=()=>{let v=mul();while(k[i]==="+"||k[i]==="-"){const o=k[i++],w=mul();v=o==="+"?v+w:v-w}return v};
+try{const v=add();if(zero)return"Dividing by zero? Bold. No.";if(i<k.length||!Number.isFinite(v))return;return"That's "+(+v.toPrecision(12)).toLocaleString("en-US",{maximumFractionDigits:8})+"."}catch(x){return"That sum doesn't look finished. Try something like 5 + 10 + 20."}}
+function hear(raw){const t=raw.trim(),l=t.toLowerCase().replace(/[.!?]+$/,"");if(!t)return;
+if(mode){if(l.replace(/[^a-z0-9]/g,"")===CODE){const o=MODES[mode].off;set("");return speak(o)}
+let n;do n=pick(MODES[mode].lines);while(n===last);last=n;return speak(MODES[mode].start+n)}
+const m=l.match(/\b(battle|mystery) mode$/);if(m){set(m[1]);return speak(MODES[m[1]].on)}
+const s=sum(t);if(s)return speak(s);
+const c=l.match(/(\d+)\s*(second|minute)/);if(/timer/.test(l)&&c){const n=+c[1],u=c[2];if(!n||n*(u==="minute"?60:1)>3600)return speak("Keep it under an hour. I have a short attention span.");
+clearTimeout(timer);timer=setTimeout(()=>speak(mode?MODES[mode].start+"But your timer is done.":"Your timer is done."),n*(u==="minute"?6e4:1e3));return speak(`Timer set for ${n} ${u}${n>1?"s":""}. Don't close this page.`)}
+if(/^(what time is it|what'?s the time|time)( now)?$/.test(l)||/\b(time|clock)\b/.test(l))return speak("It's "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+". You're welcome.");
+if(/\b(day|date)\b/.test(l))return speak("It's "+new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"})+".");
+if(/^(hi|hey|hello|yo)\b/.test(l))return speak(pick(["Hey! What can I do for you?","Hello. I was just admiring my own glow.","Hi there. I'm listening."]));
+if(/who are you|your name/.test(l))return speak("I'm Zeta. I run a PC, and occasionally its owner's schedule.");
+if(/joke|funny/.test(l))return speak(pick(JOKES));if(/thank/.test(l))return speak("Anytime.");
+if(/what can you do|help/.test(l))return speak("Here? Time, sums, timers, jokes and attitude. At home I run the whole PC.");
+if(/open|launch|volume|screenshot|lock/.test(l))return speak("I do that on my own PC. On yours, I'm just a very good-looking web page.");
+speak(pick(IDLE))}
+$("#talk").onsubmit=e=>{e.preventDefault();const v=$("#say").value;$("#say").value="";hear(v)};
+$("#tries").innerHTML=["Battle mode","Mystery mode","Tell me a joke","What time is it?","Add 5, 10 and 20"].map(t=>`<button type="button">${t}</button>`).join("");
+$("#tries").onclick=e=>{const b=e.target.closest("button");if(b)hear(b.textContent)};
+const mark=()=>$("#styles").innerHTML=Object.keys(STYLES).map(n=>`<button type="button" aria-pressed="${n===style}">${n}</button>`).join("");mark();
+$("#styles").onclick=e=>{const b=e.target.closest("button");if(!b)return;style=b.textContent;mark();[...$("#styles").children].find(x=>x.textContent===style).focus({preventScroll:true});go();speak(mode?MODES[mode].start+"But yes, I look good.":`This one is called ${style}. I think it suits me.`)};
+const go=()=>scrollTo({top:0,behavior:still?"auto":"smooth"});$("#top").onclick=()=>{go();$("#say").focus({preventScroll:true})};
+if(!/Windows/.test(navigator.userAgent))$("#fit").textContent="Zeta needs a Windows 10 or 11 PC, so open this page on one to install him. You can still play with him here.";
+const c=$("#sky"),g=c.getContext("2d"),N=46,ART={};
+for(const m of["normal","battle","mystery"])for(const p of["idle","blink","talk1","talk2"]){const i=new Image();i.src=`art/${m}_${p}.webp`;ART[m+p]=i}
+let blink=2500;
+function face(w,h,ms,on){const m=mode||"normal",beat=amp*(.6+.4*S(ms/59));let p=on?beat>.42?"talk2":beat>.2?"talk1":"idle":"idle";
+if(!still&&ms>blink){p="blink";if(ms>blink+130)blink=ms+2200+Math.random()*3200}if(still)p="idle";
+const i=ART[m+p];if(!i.complete||!i.naturalWidth)return;const z=h*.94,y=still?0:S(ms/(on?310:770))*h*.016;g.drawImage(i,(w-z)/2,(h-z)/2+y,z,z)}
+function draw(ms){const w=c.clientWidth,h=c.clientHeight,k=Math.min(2,devicePixelRatio||1),t=still?1.2:ms/1000,css=getComputedStyle(B),v=n=>css.getPropertyValue(n).trim();
+if(c.width!==Math.round(w*k)||c.height!==Math.round(h*k)){c.width=Math.round(w*k);c.height=Math.round(h*k)}
+g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);const on=performance.now()<until;
+amp+=((on?.55+.35*S(t*9)*S(t*2.3):.2)-amp)*.12;orb+=((on?1:.45)-orb)*.06;
+const wide=Math.min(w-32,1100),L=(w-wide)/2;
+g.save();g.translate(w/2,h/2);g.scale(Math.min(w*.46,620)/(h*.5),1);let q=g.createRadialGradient(0,0,0,0,0,h*.5);q.addColorStop(0,`rgba(${v("--glow")},.95)`);q.addColorStop(1,`rgba(${v("--glow")},0)`);g.fillStyle=q;g.fillRect(-h/2,-h/2,h,h);g.restore();
+const r=h*(.25+.14*amp);q=g.createRadialGradient(w/2,h*.47,0,w/2,h*.47,r*2);q.addColorStop(0,`rgba(${v("--halo")},${orb*.8})`);q.addColorStop(1,`rgba(${v("--halo")},0)`);g.fillStyle=q;g.fillRect(w/2-r*2,0,r*4,h);
+const p=[],f=STYLES[style];for(let i=0;i<N;i++){const[a,b]=f(i,i/(N-1),t*(on?1:.35),Math.max(.15,amp));p.push([L+a*wide,h/2+Math.max(-1,Math.min(1,b))*h*.4])}
+g.strokeStyle=v("--line");g.lineWidth=1.2;g.beginPath();p.forEach((z,i)=>i?g.lineTo(...z):g.moveTo(...z));g.stroke();
+g.fillStyle=v("--dot");p.forEach((z,i)=>{g.beginPath();g.arc(z[0],z[1],1.8+(i*7%5)*.7,0,7);g.fill()});
+face(w,h,ms,on);
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw);}
+</script></body></html>
